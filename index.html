@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate of Auto Insurance - LY HOUR SBI INSURANCE PLC.</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: #e5e7eb;
+      font-family: Arial, Helvetica, sans-serif; font-size: 9.5pt;
+      line-height: 1.4; color: #000;
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 100;
+      background: #fff; border-bottom: 1px solid #d1d5db;
+      box-shadow: 0 2px 6px rgba(0,0,0,.06); padding: 10px 16px;
+    }
+    .toolbar-inner {
+      max-width: 210mm; margin: 0 auto; display: flex;
+      flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toolbar-title { font-size: 13pt; font-weight: 700; margin: 0; }
+    .toolbar-tip { font-size: 8.5pt; color: #4b5563; margin: 2px 0 0; }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      font-size: 9pt; font-weight: 600; padding: 7px 12px;
+      border-radius: 5px; border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-danger { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .btn-primary { background: #1d4ed8; color: #fff; }
+    .page-wrapper { padding: 20px 12px 40px; display: flex; justify-content: center; }
+    .a4-page {
+      width: 210mm; min-height: 297mm; padding: 18mm 18mm 15mm;
+      background: #fff; box-shadow: 0 10px 28px rgba(0,0,0,.14);
+      border-radius: 2px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .field-input, .field-textarea {
+      font-family: Arial, Helvetica, sans-serif; font-size: 9.5pt;
+      line-height: 1.35; color: #000; background: #eef5fc;
+      border: 1px solid #9ab8db; border-radius: 3px;
+      padding: 4px 6px; outline: none; width: 100%;
+    }
+    .field-input:focus, .field-textarea:focus {
+      background: #fff; border-color: #1d4ed8;
+      box-shadow: 0 0 0 2px rgba(29,78,216,.15);
+    }
+    .field-input::placeholder, .field-textarea::placeholder { color: #64748b; font-size: 8.5pt; }
+    .field-textarea { resize: none; overflow: hidden; display: block; }
+    .header-cover-wrap { width: 280px; max-width: 100%; margin-bottom: 10px; }
+    .cert-title {
+      text-align: center; font-size: 13pt; font-weight: 700;
+      text-decoration: underline; margin: 18px 0 24px; letter-spacing: .2px;
+    }
+    .policy-row { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+    .policy-label { font-weight: 700; white-space: nowrap; }
+    .policy-input-wrap { width: 260px; max-width: 100%; }
+    .details-table {
+      width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 18px;
+    }
+    .details-table td { vertical-align: top; padding: 6px 0 10px; }
+    .col-label { width: 52%; font-weight: 700; padding-right: 10px !important; }
+    .col-colon { width: 3%; font-weight: 700; }
+    .col-value { width: 45%; }
+    .stacked-fields { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+    .static-value { padding-top: 2px; }
+    .text-section { width: 100%; margin-top: 14px; font-size: 9pt; line-height: 1.45; }
+    .section-heading { font-weight: 700; margin: 0 0 5px; font-size: 9.5pt; }
+    .indented-line { margin: 0 0 3px 12px; }
+    .section-para { margin: 6px 0 0 12px; text-align: justify; }
+    .footer-section {
+      width: 100%; margin-top: 32px; display: flex;
+      justify-content: space-between; align-items: flex-end; gap: 20px;
+    }
+    .footer-left { font-size: 9.5pt; min-width: 220px; }
+    .footer-meta-table { border-collapse: collapse; }
+    .footer-meta-table td { padding: 4px 0; vertical-align: middle; font-weight: 700; }
+    .footer-meta-label { width: 82px; }
+    .footer-meta-colon { width: 14px; }
+    .footer-right {
+      width: 260px; text-align: center; display: flex;
+      flex-direction: column; align-items: center;
+    }
+    .company-heading { font-size: 9pt; font-weight: 700; margin: 0 0 8px; line-height: 1.3; }
+    .sig-box {
+      width: 100%; height: 90px; background: #eef5fc;
+      border: 1.5px dashed #9ab8db; border-radius: 4px;
+      position: relative; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; overflow: hidden; padding: 4px;
+    }
+    .sig-placeholder { font-size: 8.5pt; color: #64748b; text-align: center; pointer-events: none; }
+    .sig-clear-btn {
+      position: absolute; top: 4px; right: 4px; display: none;
+      background: rgba(255,255,255,.92); border: 1px solid #d1d5db;
+      border-radius: 3px; font-size: 7.5pt; color: #b91c1c;
+      padding: 2px 5px; cursor: pointer;
+    }
+    .sig-box:hover .sig-clear-btn.has-image { display: inline-block; }
+    .sig-controls-row {
+      display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 5px;
+    }
+    .sig-upload-label {
+      font-size: 8pt; color: #1d4ed8; text-decoration: underline;
+      cursor: pointer; font-weight: 600;
+    }
+    .sig-clear-link {
+      font-size: 8pt; color: #b91c1c; background: none; border: none;
+      text-decoration: underline; cursor: pointer; font-weight: 600;
+    }
+    .sig-caption { margin-top: 6px; font-size: 9pt; letter-spacing: .3px; }
+    .hidden-file-input { display: none; }
+    @media screen and (max-width: 820px) {
+      .a4-page { width: 100%; min-height: auto; padding: 18px 14px; }
+      .footer-section { flex-direction: column; align-items: flex-start; }
+      .footer-right { align-self: flex-end; }
+    }
+    @page { size: A4; margin: 0; }
+    @media print {
+      html, body { width: 210mm; height: 297mm; background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .page-wrapper { padding: 0 !important; margin: 0 !important; display: block !important; }
+      .a4-page {
+        width: 210mm !important; height: 297mm !important; min-height: 297mm !important;
+        padding: 18mm 18mm 15mm !important; box-shadow: none !important;
+        border: none !important; border-radius: 0 !important; margin: 0 !important;
+      }
+      .field-input, .field-textarea {
+        background: transparent !important; border: none !important;
+        box-shadow: none !important; border-radius: 0 !important;
+        padding: 0 !important; color: #000 !important;
+      }
+      .field-input::placeholder, .field-textarea::placeholder { color: transparent !important; }
+      .sig-box { background: transparent !important; border: none !important; }
+      .sig-placeholder, .sig-clear-btn, .sig-controls-row { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar no-print">
+    <div class="toolbar-inner">
+      <div>
+        <h1 class="toolbar-title">Certificate of Auto Insurance - Form</h1>
+        <p class="toolbar-tip">When saving: select <strong>Save as PDF</strong>, Paper size <strong>A4</strong>, and uncheck <strong>Headers and footers</strong>.</p>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" id="btnClear" class="btn btn-danger">Clear Fields</button>
+        <button type="button" id="btnPrint" class="btn btn-primary">Print / Save as PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <article class="a4-page" id="a4Page">
+      <div>
+        <div class="header-cover-wrap">
+          <input type="text" id="coverType" class="field-input" placeholder="e.g. COMPREHENSIVE (TPL+OD+THEFT) Cover" aria-label="Coverage Type" />
+        </div>
+        <h2 class="cert-title">CERTIFICATE OF AUTO INSURANCE</h2>
+        <div class="policy-row">
+          <span class="policy-label">Policy No. :</span>
+          <div class="policy-input-wrap">
+            <input type="text" id="policyNo" class="field-input" placeholder="e.g. P/01/MC00/26/2558/000/01" aria-label="Policy Number" />
+          </div>
+        </div>
+
+        <table class="details-table">
+          <tbody>
+            <tr>
+              <td class="col-label">1. Name of Policyholder</td>
+              <td class="col-colon">:</td>
+              <td class="col-value"><input type="text" id="policyholderName" class="field-input" placeholder="e.g. APLUS CONSULTING CO., LTD" aria-label="Name of Policyholder" /></td>
+            </tr>
+            <tr>
+              <td class="col-label">2. Address</td>
+              <td class="col-colon">:</td>
+              <td class="col-value"><textarea id="address" rows="2" class="field-textarea" placeholder="e.g. No 36, Street 169, PPIU Building 4th Floor, Sangkat Veal Vong, Khan 7Makara" aria-label="Address"></textarea></td>
+            </tr>
+            <tr>
+              <td class="col-label">3. Make and Registration Number of Vehicle</td>
+              <td class="col-colon">:</td>
+              <td class="col-value">
+                <div class="stacked-fields">
+                  <input type="text" id="vehicleMake" class="field-input" placeholder="Vehicle Make, e.g. GNE GNE" aria-label="Vehicle Make" />
+                  <input type="text" id="vehicleRegNo" class="field-input" placeholder="Registration No., e.g. PREY VENG 1AA-3949" aria-label="Registration Number" />
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-label">4. Year of MFG</td>
+              <td class="col-colon">:</td>
+              <td class="col-value"><input type="text" id="yearOfMfg" class="field-input" style="width:90px" placeholder="e.g. 2026" aria-label="Year of MFG" /></td>
+            </tr>
+            <tr>
+              <td class="col-label">5. Effective date of commencement of Insurance for the purposes of the Ordinance</td>
+              <td class="col-colon">:</td>
+              <td class="col-value"><input type="text" id="effectiveDate" class="field-input" style="width:160px" placeholder="e.g. 17-Nov-2026" aria-label="Effective Date" /></td>
+            </tr>
+            <tr>
+              <td class="col-label">6. Date of Expiry of Insurance</td>
+              <td class="col-colon">:</td>
+              <td class="col-value"><input type="text" id="expiryDate" class="field-input" style="width:160px" placeholder="e.g. 30-Sep-2027" aria-label="Date of Expiry" /></td>
+            </tr>
+            <tr>
+              <td class="col-label">7. Territorial Limit</td>
+              <td class="col-colon">:</td>
+              <td class="col-value"><div class="static-value">CAMBODIA</div></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <section class="text-section">
+          <p class="section-heading">8. Persons or Classes of persons entitled to drive *</p>
+          <p class="indented-line">- The Policyholder.</p>
+          <p class="indented-line">- Any other person who is driving on the Policyholder's order or with his permission.</p>
+          <p class="section-para">Provided that the person driving is permitted in accordance with the licensing or other laws or regulations to drive the Motor Vehicle or has been so permitted and is not disqualified by order of a Court of Law or by reason of any enactment or regulation in that behalf from driving the Motor Vehicle.</p>
+        </section>
+
+        <section class="text-section">
+          <p class="section-heading">THE POLICY DOES NOT COVER :</p>
+          <p class="indented-line">- Use for racing, pace-making, reliability trial or speed-testing.</p>
+          <p class="indented-line">- Use for the carriage of goods (other than samples) in connection with any trade or business.</p>
+          <p class="indented-line">- Use for any purpose in connection with the Motor Trade.</p>
+        </section>
+      </div>
+
+      <footer class="footer-section">
+        <div class="footer-left">
+          <table class="footer-meta-table">
+            <tbody>
+              <tr><td class="footer-meta-label">Printed at</td><td class="footer-meta-colon">:</td><td>Phnom Penh</td></tr>
+              <tr>
+                <td class="footer-meta-label">Print Date</td><td class="footer-meta-colon">:</td>
+                <td><input type="text" id="printDate" class="field-input" style="width:130px;font-weight:700" placeholder="e.g. 17/DEC/2026" aria-label="Print Date" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="footer-right">
+          <p class="company-heading">FOR AND ON BEHALF OF<br />LY HOUR SBI INSURANCE PLC.</p>
+          <div class="sig-box" id="sigBox" title="Upload your stamp or signature image">
+            <img id="sigImg" alt="Authorized Signature" style="max-width:100%;max-height:82px;object-fit:contain;display:none" />
+            <span id="sigPlaceholder" class="sig-placeholder no-print">Upload stamp / signature image</span>
+            <button type="button" id="btnClearSig" class="sig-clear-btn no-print">Clear</button>
+          </div>
+          <div class="sig-controls-row no-print">
+            <label class="sig-upload-label" for="sigFileInput">Upload Stamp / Signature</label>
+            <button type="button" id="btnClearSigLink" class="sig-clear-link">Clear</button>
+          </div>
+          <input type="file" id="sigFileInput" class="hidden-file-input" accept="image/*" />
+          <div class="sig-caption">AUTHORIZED SIGNATURE</div>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const btnClear = document.getElementById('btnClear');
+    const btnPrint = document.getElementById('btnPrint');
+    const fields = {
+      coverType: document.getElementById('coverType'),
+      policyNo: document.getElementById('policyNo'),
+      policyholderName: document.getElementById('policyholderName'),
+      address: document.getElementById('address'),
+      vehicleMake: document.getElementById('vehicleMake'),
+      vehicleRegNo: document.getElementById('vehicleRegNo'),
+      yearOfMfg: document.getElementById('yearOfMfg'),
+      effectiveDate: document.getElementById('effectiveDate'),
+      expiryDate: document.getElementById('expiryDate'),
+      printDate: document.getElementById('printDate')
+    };
+    const sigFileInput = document.getElementById('sigFileInput');
+    const sigImg = document.getElementById('sigImg');
+    const sigPlaceholder = document.getElementById('sigPlaceholder');
+    const btnClearSig = document.getElementById('btnClearSig');
+    const btnClearSigLink = document.getElementById('btnClearSigLink');
+    const SIG_STORAGE_KEY = 'lhsbi_auto_cert_uploaded_sig_v1';
+    let savedSignature = null;
+    try { savedSignature = JSON.parse(localStorage.getItem(SIG_STORAGE_KEY)) || null; } catch (_) {}
+
+    function persistSignature() {
+      try {
+        if (savedSignature) localStorage.setItem(SIG_STORAGE_KEY, JSON.stringify(savedSignature));
+        else localStorage.removeItem(SIG_STORAGE_KEY);
+      } catch (_) {}
+    }
+    function setSignatureDisplay(entry) {
+      sigImg.removeAttribute('src');
+      sigImg.style.display = 'none';
+      if (!entry) {
+        sigPlaceholder.style.display = 'inline';
+        btnClearSig.classList.remove('has-image');
+        return;
+      }
+      if (entry.type === 'image' && entry.value) {
+        sigImg.src = entry.value;
+        sigImg.style.display = 'block';
+        sigPlaceholder.style.display = 'none';
+        btnClearSig.classList.add('has-image');
+      } else {
+        sigPlaceholder.style.display = 'inline';
+        btnClearSig.classList.remove('has-image');
+      }
+    }
+    sigFileInput.addEventListener('change', (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        savedSignature = { type: 'image', value: evt.target.result };
+        persistSignature();
+        setSignatureDisplay(savedSignature);
+      };
+      reader.readAsDataURL(file);
+    });
+    function clearCurrentSignature() {
+      savedSignature = null;
+      persistSignature();
+      sigFileInput.value = '';
+      setSignatureDisplay(null);
+    }
+    btnPrint.addEventListener('click', () => window.print());
+    btnClear.addEventListener('click', () => {
+      Object.values(fields).forEach((field) => { field.value = ''; });
+      clearCurrentSignature();
+    });
+    btnClearSig.addEventListener('click', clearCurrentSignature);
+    btnClearSigLink.addEventListener('click', clearCurrentSignature);
+    setSignatureDisplay(savedSignature);
+  </script>
+</body>
+</html>
